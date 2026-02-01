@@ -4,7 +4,7 @@ const FormLabel = ({ htmlFor, labelHeading }) => {
   return (
     <label
       htmlFor={htmlFor}
-      className="block text-sm font-semibold text-white-500 mb-2 select-none"
+      className="block text-sm font-bold text-electric-400 font-display uppercase tracking-wide select-none"
     >
       {labelHeading}
     </label>

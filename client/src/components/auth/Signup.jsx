@@ -67,63 +67,102 @@ const Signup = () => {
   };
 
   return (
-    <div className="w-full max-w-md">
-      <form className="space-y-6" onSubmit={handleSignup}>
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Get started</h1>
-          <p className="text-gray-400">Create an account to start tracking</p>
+    <div className="w-full max-w-lg">
+      <form className="space-y-8" onSubmit={handleSignup}>
+        {/* Premium Header */}
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center mb-6">
+            <div className="w-20 h-20 bg-gradient-to-br from-success-500 via-electric-400 to-success-600 rounded-3xl flex items-center justify-center shadow-glow floating">
+              <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M18 9v3m0 0v-3m0 3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+              </svg>
+            </div>
+          </div>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-slate-100 via-electric-400 to-slate-100 bg-clip-text text-transparent font-display mb-3">
+            Join JobTrack
+          </h1>
+          <p className="text-slate-400 text-lg">Start tracking your career journey today</p>
         </div>
         
-        <div className="space-y-2">
-          <FormLabel htmlFor="name" labelHeading="Full Name" />
-          <FormInput
-            type="text"
-            name="name"
-            id="name"
-            value={name}
-            setState={setName}
-            placeholder="John Doe"
-          />
-        </div>
-        
-        <div className="space-y-2">
-          <FormLabel htmlFor="email" labelHeading="Email Address" />
-          <FormInput
-            type="email"
-            name="email"
-            id="email"
-            value={email}
-            setState={setEmail}
-            placeholder="you@example.com"
-          />
-        </div>
-        
-        <div className="space-y-2">
-          <FormLabel htmlFor="password" labelHeading="Password" />
-          <FormInput
-            type="password"
-            name="password"
-            id="password"
-            value={password}
-            setState={setPassword}
-            placeholder="••••••••"
-          />
+        {/* Premium Form Fields */}
+        <div className="space-y-6">
+          <div className="space-y-3">
+            <FormLabel htmlFor="name" labelHeading="Full Name" />
+            <FormInput
+              type="text"
+              name="name"
+              id="name"
+              value={name}
+              setState={setName}
+              placeholder="John Smith"
+            />
+          </div>
+          
+          <div className="space-y-3">
+            <FormLabel htmlFor="email" labelHeading="Email Address" />
+            <FormInput
+              type="email"
+              name="email"
+              id="email"
+              value={email}
+              setState={setEmail}
+              placeholder="john@company.com"
+            />
+          </div>
+          
+          <div className="space-y-3">
+            <FormLabel htmlFor="password" labelHeading="Password" />
+            <FormInput
+              type="password"
+              name="password"
+              id="password"
+              value={password}
+              setState={setPassword}
+              placeholder="Create a strong password"
+            />
+          </div>
         </div>
 
+        {/* Create Account Button */}
         <Button 
-          buttonLabel={loading ? "Creating account..." : "Create account"} 
+          buttonLabel={loading ? "Creating your account..." : "Create Account"} 
           onClick={handleSignup}
           disabled={loading}
           className="w-full"
+          size="lg"
+          variant="success"
         />
         
-        <div className="text-center pt-4 border-t border-gray-700">
-          <p className="text-gray-400 text-sm">
-            Already have an account?{" "}
-            <Link to="/" className="text-indigo-500 hover:text-indigo-400 font-medium transition">
-              Sign in
-            </Link>
-          </p>
+        {/* Premium Divider */}
+        <div className="relative py-6">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-slate-800"></div>
+          </div>
+          <div className="relative flex justify-center text-sm">
+            <span className="bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 px-6 text-slate-400">
+              Already have an account?
+            </span>
+          </div>
+        </div>
+        
+        {/* Premium Sign In Link */}
+        <div className="text-center">
+          <Link 
+            to="/" 
+            className={`
+              inline-flex items-center space-x-2 px-6 py-3 
+              glass-card rounded-2xl border border-slate-700/50 
+              text-electric-400 font-semibold
+              hover:bg-electric-500/10 hover:border-electric-400/50 
+              hover:text-electric-300 hover:shadow-glow
+              transition-all duration-300 group
+            `}
+          >
+            <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+            </svg>
+            <span>Sign in to your account</span>
+          </Link>
         </div>
       </form>
     </div>

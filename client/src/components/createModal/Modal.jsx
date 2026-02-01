@@ -55,170 +55,230 @@ const Modal = ({ setShowModal, getAllJobsData }) => {
   };
 
   return (
-    <div className="">
-      <div
-        id="top-right-modal"
-        data-modal-placement="top-right"
-        tabindex="-1"
-        className="fixed top-0 right-0 z-50 w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full backdrop-blur-sm"
-      >
-        <div className="relative p-4 w-full max-w-md max-h-full mx-auto top-1/2 transform -translate-y-1/2">
-          <div className="relative  rounded-lg shadow bg-black-650">
-            <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
-              <h3 className="text-lg font-semibold text-gray-300">
-                Add New Job
-              </h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center">
+      {/* Premium backdrop with blur */}
+      <div 
+        className="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-slate-950/90 to-ocean-950/80 backdrop-blur-lg"
+        onClick={() => setShowModal(false)}
+      />
+      
+      <div className="relative w-full max-w-2xl mx-4 transform transition-all duration-500 scale-100">
+        <div className="glass-card rounded-3xl shadow-2xl border border-slate-700/50 overflow-hidden">
+          {/* Premium header */}
+          <div className="relative bg-gradient-to-r from-slate-800/80 to-slate-900/80 backdrop-blur-sm p-8 border-b border-slate-700/50">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-ocean-500 to-electric-500 rounded-2xl flex items-center justify-center shadow-neon">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-slate-100 font-display">Add New Job</h3>
+                  <p className="text-sm text-electric-400">Track your application journey</p>
+                </div>
+              </div>
               <button
                 type="button"
-                className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
-                data-modal-toggle="crud-modal"
+                className="p-3 rounded-xl glass hover:bg-slate-700/50 transition-all duration-300 text-slate-400 hover:text-electric-400 hover:rotate-90"
                 onClick={() => setShowModal(false)}
               >
-                <svg
-                  className="w-3 h-3"
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 14 14"
-                >
-                  <path
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
-                  />
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
-                <span className="sr-only">Close modal</span>
               </button>
             </div>
-            <form className="p-4 md:p-5">
-              <div className="grid gap-4 mb-4 grid-cols-2">
-                <div className="col-span-2 sm:col-span-1">
-                  <label
-                    for="name"
-                    className="block mb-2 text-sm font-medium  text-gray-300"
-                  >
-                    Company Name
-                  </label>
+            {/* Header accent line */}
+            <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-electric-400 to-transparent opacity-50"></div>
+          </div>
+
+          {/* Premium form */}
+          <form className="p-8 space-y-6">
+            <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
+              <div className="space-y-2">
+                <label className="block text-sm font-semibold text-electric-400 font-display uppercase tracking-wide">
+                  Company Name
+                </label>
+                <div className="relative group">
                   <input
                     type="text"
                     name="company"
-                    id="name"
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                    placeholder="E.g Google"
+                    className={`
+                      w-full px-5 py-4 glass-card text-slate-100 text-base 
+                      rounded-2xl placeholder-slate-400 border-2 border-transparent
+                      focus:outline-none focus:ring-2 focus:ring-electric-400/50 
+                      focus:border-electric-400/70 
+                      transition-all duration-300 
+                      hover:border-ocean-400/50 hover:shadow-md
+                      backdrop-blur-md bg-gradient-to-br from-slate-800/60 to-slate-900/60
+                      group-hover:bg-slate-800/70
+                      focus:bg-slate-800/80 focus:shadow-glow
+                    `}
+                    placeholder="e.g., Google"
                     value={formData.company}
                     onChange={handleChange}
-                    required=""
+                    required
                   />
                 </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <label
-                    for="position"
-                    className="block mb-2 text-sm font-medium  text-gray-300"
-                  >
-                    Position
-                  </label>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-sm font-semibold text-electric-400 font-display uppercase tracking-wide">
+                  Position
+                </label>
+                <div className="relative group">
                   <input
                     type="text"
                     name="position"
-                    id="position"
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                    placeholder="E.g Software Developer 1"
+                    className={`
+                      w-full px-5 py-4 glass-card text-slate-100 text-base 
+                      rounded-2xl placeholder-slate-400 border-2 border-transparent
+                      focus:outline-none focus:ring-2 focus:ring-electric-400/50 
+                      focus:border-electric-400/70 
+                      transition-all duration-300 
+                      hover:border-ocean-400/50 hover:shadow-md
+                      backdrop-blur-md bg-gradient-to-br from-slate-800/60 to-slate-900/60
+                      group-hover:bg-slate-800/70
+                      focus:bg-slate-800/80 focus:shadow-glow
+                    `}
+                    placeholder="e.g., Software Developer"
                     value={formData.position}
                     onChange={handleChange}
-                    required=""
+                    required
                   />
                 </div>
+              </div>
 
-                <div className="col-span-2 sm:col-span-1">
-                  <label
-                    for="workType"
-                    className="block mb-2 text-sm font-medium text-gray-300"
-                  >
-                    Work-Type
-                  </label>
+              <div className="space-y-2">
+                <label className="block text-sm font-semibold text-electric-400 font-display uppercase tracking-wide">
+                  Work Type
+                </label>
+                <div className="relative group">
                   <select
-                    id="workType"
                     name="workType"
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                    className={`
+                      w-full px-5 py-4 glass-card text-slate-100 text-base 
+                      rounded-2xl border-2 border-transparent
+                      focus:outline-none focus:ring-2 focus:ring-electric-400/50 
+                      focus:border-electric-400/70 
+                      transition-all duration-300 
+                      hover:border-ocean-400/50 hover:shadow-md
+                      backdrop-blur-md bg-gradient-to-br from-slate-800/60 to-slate-900/60
+                      group-hover:bg-slate-800/70
+                      focus:bg-slate-800/80 focus:shadow-glow
+                      appearance-none cursor-pointer
+                    `}
                     value={formData.workType}
                     onChange={handleChange}
                   >
-                    <option value="">Select work-type</option>
-                    <option value="full-time">Full-Time</option>
-                    <option value="part-time">Part-Time</option>
-                    <option value="internship">Internship</option>
-                    <option value="contract-based">Contract-based</option>
+                    <option value="" className="bg-slate-800">Select work type</option>
+                    <option value="full-time" className="bg-slate-800">Full-Time</option>
+                    <option value="part-time" className="bg-slate-800">Part-Time</option>
+                    <option value="internship" className="bg-slate-800">Internship</option>
+                    <option value="contract-based" className="bg-slate-800">Contract-based</option>
                   </select>
+                  {/* Custom dropdown arrow */}
+                  <div className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                    <svg className="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
                 </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <label
-                    for="status"
-                    className="block mb-2 text-sm font-medium text-gray-300"
-                  >
-                    Status
-                  </label>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-sm font-semibold text-electric-400 font-display uppercase tracking-wide">
+                  Status
+                </label>
+                <div className="relative group">
                   <select
-                    id="status"
                     name="status"
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                    className={`
+                      w-full px-5 py-4 glass-card text-slate-100 text-base 
+                      rounded-2xl border-2 border-transparent
+                      focus:outline-none focus:ring-2 focus:ring-electric-400/50 
+                      focus:border-electric-400/70 
+                      transition-all duration-300 
+                      hover:border-ocean-400/50 hover:shadow-md
+                      backdrop-blur-md bg-gradient-to-br from-slate-800/60 to-slate-900/60
+                      group-hover:bg-slate-800/70
+                      focus:bg-slate-800/80 focus:shadow-glow
+                      appearance-none cursor-pointer
+                    `}
                     value={formData.status}
                     onChange={handleChange}
                   >
-                    <option value="">Select Status</option>
-                    <option value="pending">Pending</option>
-                    <option value="interview">Interview</option>
-                    <option value="reject">Rejected</option>
+                    <option value="" className="bg-slate-800">Select status</option>
+                    <option value="pending" className="bg-slate-800">Pending</option>
+                    <option value="interview" className="bg-slate-800">Interview</option>
+                    <option value="reject" className="bg-slate-800">Rejected</option>
                   </select>
+                  <div className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                    <svg className="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
                 </div>
-                <div className="col-span-2">
-                  <label
-                    for="location"
-                    className="block mb-2 text-sm font-medium text-gray-300"
-                  >
-                    Location
-                  </label>
+              </div>
+
+              <div className="md:col-span-2 space-y-2">
+                <label className="block text-sm font-semibold text-electric-400 font-display uppercase tracking-wide">
+                  Location
+                </label>
+                <div className="relative group">
                   <input
                     type="text"
                     name="workLocation"
-                    id="location"
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                    placeholder="E.g India"
+                    className={`
+                      w-full px-5 py-4 glass-card text-slate-100 text-base 
+                      rounded-2xl placeholder-slate-400 border-2 border-transparent
+                      focus:outline-none focus:ring-2 focus:ring-electric-400/50 
+                      focus:border-electric-400/70 
+                      transition-all duration-300 
+                      hover:border-ocean-400/50 hover:shadow-md
+                      backdrop-blur-md bg-gradient-to-br from-slate-800/60 to-slate-900/60
+                      group-hover:bg-slate-800/70
+                      focus:bg-slate-800/80 focus:shadow-glow
+                    `}
+                    placeholder="e.g., San Francisco, CA"
                     value={formData.workLocation}
                     onChange={handleChange}
                   />
                 </div>
               </div>
-              <div className="flex w-full justify-center items-center">
-                <button
-                  type="button"
-                  className="text-white inline-flex items-center bg-green-550 hover:bg-green-600 focus:ring-2 focus:outline-none focus:ring-green-500 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
-                  onClick={handleSubmit}
-                >
-                  {loading ? (
-                    <PulseLoader color="#eef1f0" size={16} />
-                  ) : (
-                    <>
-                      <svg
-                        className="me-1 -ms-1 w-5 h-5"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
-                          clip-rule="evenodd"
-                        ></path>
-                      </svg>
-                      Add new job
-                    </>
-                  )}
-                </button>
-              </div>
-            </form>
-          </div>
+            </div>
+
+            {/* Premium submit button */}
+            <div className="flex justify-center pt-6">
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={loading}
+                className={`
+                  px-10 py-4 bg-gradient-to-r from-ocean-500 via-ocean-600 to-electric-500 
+                  text-white rounded-2xl shadow-neon border border-ocean-400/30
+                  hover:shadow-glow-lg hover:border-electric-400/50
+                  hover:from-ocean-400 hover:via-electric-500 hover:to-ocean-500
+                  active:scale-95 transform transition-all duration-300
+                  disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none 
+                  disabled:hover:scale-100
+                  font-semibold text-base flex items-center space-x-3
+                  font-display min-w-[160px] justify-center
+                `}
+              >
+                {loading ? (
+                  <PulseLoader color="rgba(148, 163, 184, 0.8)" size={8} />
+                ) : (
+                  <>
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clipRule="evenodd" />
+                    </svg>
+                    <span>Add New Job</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
